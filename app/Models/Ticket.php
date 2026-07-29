@@ -12,7 +12,7 @@ class Ticket extends Model
         'status' => "active"
     ];
 
-    // relationship with status
+    // relationship with status/category
     public function status()
     {
         return $this->belongsTo(Status::class);
@@ -21,6 +21,7 @@ class Ticket extends Model
     {
         return $this->belongsTo(Category::class);
     }
+    //user relationsip
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');
@@ -28,5 +29,10 @@ class Ticket extends Model
     public function handler()
     {
         return $this->belongsTo(User::class, 'handled_by');
+    }
+    //ticktreply
+    public function repliees()
+    {
+        return $this->hasMany(TicketReply::class);
     }
 }
