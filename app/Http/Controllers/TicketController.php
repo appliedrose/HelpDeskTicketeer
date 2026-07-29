@@ -37,8 +37,6 @@ class TicketController extends Controller
         $validated = $request->validate([
             'title'    => 'required',
             'content'  => 'required',
-            'email'    => 'nullable|email|required_without:phone',
-            'phone'    => 'nullable|string|max:20|required_without:email',
             'misc'     => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx|max:5120',
             'category' => [
                 'required',

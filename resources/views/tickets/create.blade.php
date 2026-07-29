@@ -23,9 +23,6 @@
         <label>Email</label>
         <input type="email" name="email" id="email" value="{{ old('email') }}">
 
-        <label>Numéro Telephone</label>
-        <input type="tel" name="phone" id="phone" value="{{ old('phone') }}">
-
         <label for="misc">Fichier Supplémentaire:</label>
         <input type="file" name="misc" id="misc">
 
