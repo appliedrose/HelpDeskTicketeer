@@ -25,12 +25,12 @@ class ValueSeeder extends Seeder
     }
     public function categoryrun(): void{
         Category::insert([
-            ['name'=>'technical'],
-            ['name'=>'hardware'],
-            ['name'=>'software'],
-            ['name'=>'network'],
-            ['name'=>'money'],
-            ['name'=>'misc'],
+            ['name' => 'technical', 'label' => 'Technique'],
+            ['name' => 'hardware',  'label' => 'Equipement'],
+            ['name' => 'software',  'label' => 'Logiciel'],
+            ['name' => 'network',   'label' => 'Réseau / Connectivité'],
+            ['name' => 'money',     'label' => 'Monétaire'],
+            ['name' => 'misc',      'label' => 'Autre'],
         ]);
     }
 
