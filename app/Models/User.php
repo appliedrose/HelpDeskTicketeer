@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['matricule','name', 'email', 'password'])]
+#[Fillable(['matricule','name', 'email', 'password', 'role_id'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -41,17 +41,21 @@ class User extends Authenticatable
         return $this->hasMany(Ticket::class, 'handled_by');
     }
 
-    // app/Models/User.php
+    // Role Relationship
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return $this->role?->name === 'admin';
     }
     public function isStaff(): bool
     {
-        return $this->role === 'staff';
+        return $this->role?->name === 'staff';
     }
     public function isUser(): bool
     {
-        return $this->role === 'user';
+        return $this->role?->name === 'user';
     }
 }
