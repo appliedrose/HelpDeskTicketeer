@@ -13,6 +13,9 @@
 
 @section('maincontent')
 <h3>This is the main content of the page it is the home page!</h3>
+@role('admin')
+    <p>Admin-only content</p>
+@endrole
 <img src="{{ asset('images/imagery.webp') }}" alt="imagery">
 @endsection
 

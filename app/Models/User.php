@@ -37,4 +37,18 @@ class User extends Authenticatable
     {
         return $this->hasMany(Ticket::class, 'handled_by');
     }
+
+    // app/Models/User.php
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+    public function isStaff(): bool
+    {
+        return $this->role === 'staff';
+    }
+    public function isUser(): bool
+    {
+        return $this->role === 'user';
+    }
 }
