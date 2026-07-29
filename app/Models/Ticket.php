@@ -17,9 +17,16 @@ class Ticket extends Model
     {
         return $this->belongsTo(Status::class);
     }
-
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+    public function handler()
+    {
+        return $this->belongsTo(User::class, 'handled_by');
     }
 }

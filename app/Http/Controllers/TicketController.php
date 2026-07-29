@@ -37,6 +37,9 @@ class TicketController extends Controller
         $validated = $request->validate([
             'title'    => 'required',
             'content'  => 'required',
+            'email'    => 'nullable|email|required_without:phone',
+            'phone'    => 'nullable|string|max:20|required_without:email',
+            'misc'     => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx|max:5120',
             'category' => [
                 'required',
                 Rule::exists('categories','name')->where('is_active',true)
@@ -46,6 +49,9 @@ class TicketController extends Controller
                 Rule::exists('statuses','name')->where('is_active',true)
             ]
         ]);
+
+        $validated['created_by'] = auth()->id();
+        
         Ticket::create($validated);
         return redirect()->route('tickets.index')->with('success',
         'Le ticket est soumis avec succès!');

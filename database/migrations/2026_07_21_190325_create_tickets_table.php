@@ -15,8 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('category');
+            $table->string('email');
+            $table->string('phone');
+            $table->string('misc');
             $table->string('status');
             $table->text('content');
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('handled_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
         });
     }
