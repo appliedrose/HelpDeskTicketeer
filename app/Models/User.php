@@ -14,6 +14,9 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+    protected $attributes = [
+        'etat_act' => "0"
+    ];
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
