@@ -15,12 +15,12 @@ class ValueSeeder extends Seeder
      */
     public function statrun():void{
         Status::insert([
-            ['name'=>'active'],
-            ['name'=>'ongoing'],
-            ['name'=>'resolved'],
-            ['name'=>'archived'],
-            ['name'=>'cancelled'],
-            ['name'=>'invalid']
+            ['name'=>'active',    'label'=>'Actif'],
+            ['name'=>'ongoing',   'label'=>'En Cours'],
+            ['name'=>'resolved',  'label'=>'Résolue'],
+            ['name'=>'archived',  'label'=>'Archivée'],
+            ['name'=>'cancelled', 'label'=>'Annulée'],
+            ['name'=>'invalid',   'label'=>'Invalid']
         ]);
     }
     public function categoryrun(): void{

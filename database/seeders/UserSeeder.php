@@ -16,21 +16,21 @@ class UserSeeder extends Seeder
 
         User::factory()->create([
             'matricule' => '100001',
-            'name'      => 'Test User',
+            'name'      => 'John User',
             'email'     => 'user@example.com',
             'role_id'      => $userRoleId,
         ]);
 
         User::factory()->create([
             'matricule' => '200001',
-            'name'      => 'Test Staff',
+            'name'      => 'John Staff',
             'email'     => 'staff@example.com',
             'role_id'      => $staffRoleId,
         ]);
 
         User::factory()->create([
             'matricule' => '300001',
-            'name'      => 'Test Admin',
+            'name'      => 'John Admin',
             'email'     => 'admin@example.com',
             'role_id'      => $adminRoleId,
         ]);

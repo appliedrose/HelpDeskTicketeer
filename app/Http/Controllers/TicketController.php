@@ -36,18 +36,19 @@ class TicketController extends Controller
     {
         $validated = $request->validate([
             'title'    => 'required',
+            'email'    => 'nullable|email',
             'content'  => 'required',
             'misc'     => 'nullable|file|mimes:jpg,jpeg,png,gif,pdf,doc,docx|max:5120',
-            'category' => [
+            'category_id' => [
                 'required',
-                Rule::exists('categories','name')->where('is_active',true)
+                Rule::exists('categories','id')->where('is_active',true)
             ],
-            'status'   => [
-                'required',
-                Rule::exists('statuses','name')->where('is_active',true)
-            ]
         ]);
 
+        if ($request->hasFile('misc')){
+            $validated['misc'] = $request->file('misc')->store('tickets', 'public');
+        }
+        $validated['status_id']  = Status::where('name','active')->value('id');
         $validated['created_by'] = auth()->id();
         
         Ticket::create($validated);

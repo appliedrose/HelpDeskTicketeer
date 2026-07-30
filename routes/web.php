@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('home');
-});
+})->name("home");
 
 Route::get('/test', function(){
     return "this is a test!";
@@ -41,7 +41,8 @@ Route::post('/formsubmitted',  function(Request $request){
     "<br>email: ". $email . "<br>the problem youre facing is of the type: " . $type);
 })->name("formsubmitted");
 
-Route::resource('tickets', TicketController::class);
+Route::middleware('auth')->group(function () {
+    Route::resource('tickets', TicketController::class);});
 
 Route::get('/dashboard', function () {
     return view('dashboard');

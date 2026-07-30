@@ -7,11 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Ticket extends Model
 {
     //
-    protected $fillable = ['title', 'content', 'category'];
-    protected $attributes = [
-        'status' => "active"
-    ];
-
+    protected $fillable = ['title', 'content', 'category_id', 'status_id','created_by'];
     // relationship with status/category
     public function status()
     {
@@ -34,5 +30,14 @@ class Ticket extends Model
     public function repliees()
     {
         return $this->hasMany(TicketReply::class);
+    }
+    // default value(s) on creation
+    protected static function booted(): void
+    {
+        static::creating(function (Ticket $ticket) {
+            if (empty($ticket->status_id)) {
+                $ticket->status_id = Status::where('name', 'active')->value('id');
+            }
+        });
     }
 }
