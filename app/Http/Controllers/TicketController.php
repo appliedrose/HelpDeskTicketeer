@@ -34,7 +34,7 @@ class TicketController extends Controller
         $categories = Category::all();
 
         if ($request->boolean('ajax')) {
-        return view('tickets.partials._list', compact('tickets', 'statuses'));
+            return view('tickets.partials._list', compact('tickets', 'statuses'));
         }
 
         return view('tickets.index', compact('tickets', 'statuses', 'categories'));
@@ -176,7 +176,9 @@ class TicketController extends Controller
 
     public function release(Ticket $ticket)
     {
-        $ticket->update(['handled_by' => null]);
+        $ticket->update([
+            'handled_by' => null, "status_id" => status_id('active'),
+        ]);
         return redirect()->back()->with('success', 'Ticket relâché.');
     }
 }

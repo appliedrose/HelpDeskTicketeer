@@ -35,16 +35,16 @@
                     selectedCategories: {{ Js::from(array_values((array) request('category', []))) }},
                     statusFilter: @js(request('status')),
                     loading: false,
-                   async applyFilters() {
+                    async applyFilters() {
                         this.loading = true;
                         const params = new URLSearchParams();
                         if (this.statusFilter) params.set('status', this.statusFilter);
                         this.selectedCategories.forEach(c => params.append('category[]', c));
-                        params.set('ajax', '1');
-                        const url = '{{ route('tickets.index') }}?' + params.toString();
-                        const res = await fetch(url);
+                        const fetchUrl = '{{ route('tickets.index') }}?' + params.toString() + '&ajax=1';
+                        const cleanUrl = '{{ route('tickets.index') }}?' + params.toString();
+                        const res = await fetch(fetchUrl);
                         document.getElementById('ticket-list').innerHTML = await res.text();
-                        window.history.pushState({}, '', url.replace('&ajax=1', '').replace('?ajax=1', ''));
+                        window.history.pushState({}, '', cleanUrl);
                         this.loading = false;
                     },
                     setStatus(name) {
@@ -71,8 +71,8 @@
                 </div>
 
                 {{-- Category multi-select combobox --}}
-                <div class="relative" x-data="{ open: false }">
-                    <button type="button" @click="open = !open" @click.outside="open = false"
+                <div class="relative" x-data="{ open: false }" @click.outside="open = false">
+                    <button type="button" @click="open = !open"
                         class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition">
                         Catégories
                         <span x-show="selectedCategories.length > 0"
@@ -83,16 +83,16 @@
                         </svg>
                     </button>
 
-                    <div x-show="open" x-cloak @click.outside="open = false"
+                    <div x-show="open" x-cloak
                          class="absolute right-0 mt-2 w-60 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-20 p-3">
 
-                        <div class="space-y-2 max-h-52 overflow-y-auto">
+                        <div class="space-y-2 max-h-52 overflow-y-auto px-1">
                             @foreach ($categories as $category)
                                 <label class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
                                     <input type="checkbox" value="{{ $category->name }}"
                                         x-model="selectedCategories"
                                         @change="applyFilters()"
-                                        class="rounded border-gray-300 dark:border-gray-600 text-indigo-600 focus:ring-indigo-500">
+                                        class="w-4 h-4 flex-shrink-0 rounded border-gray-300 dark:border-gray-600 text-indigo-600 focus:ring-indigo-500">
                                     {{ $category->label ?? $category->name }}
                                 </label>
                             @endforeach

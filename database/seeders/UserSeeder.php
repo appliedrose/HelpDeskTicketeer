@@ -27,6 +27,12 @@ class UserSeeder extends Seeder
             'email'     => 'staff@example.com',
             'role_id'      => $staffRoleId,
         ]);
+        User::factory()->create([
+            'matricule' => '200002',
+            'name'      => 'Jane Staff',
+            'email'     => 'staff2@example.com',
+            'role_id'      => $staffRoleId,
+        ]);
 
         User::factory()->create([
             'matricule' => '300001',
