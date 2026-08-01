@@ -8,7 +8,8 @@ class Ticket extends Model
 {
     //
     protected $fillable = ['title', 'content', 'misc',
-                            'category_id', 'status_id','created_by'];
+                            'category_id', 'status_id',
+                            'handled_by','created_by'];
     // relationship with status/category
     public function status()
     {

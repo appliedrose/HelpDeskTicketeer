@@ -11,6 +11,8 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'role:staff,admin'])->group(function () {
     Route::patch('/tickets/{ticket}/take-charge', [TicketController::class, 'takeCharge'])->name('tickets.takeCharge');
+    Route::patch('/tickets/{ticket}/status', [TicketController::class, 'markStatus'])->name('tickets.markStatus');
+    Route::patch('/tickets/{ticket}/release', [TicketController::class, 'release'])->name('tickets.release');
 });
 
 Route::middleware('auth')->group(function () {

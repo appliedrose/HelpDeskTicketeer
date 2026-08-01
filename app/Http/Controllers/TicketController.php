@@ -13,12 +13,32 @@ class TicketController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $tickets = Ticket::all();
-        return view('tickets.index', compact('tickets'));
-    }
+        $user = auth()->user();
 
+        $query = ($user->isAdmin() || $user->isStaff())
+            ? Ticket::query()
+            : Ticket::where('created_by', $user->id);
+
+        if ($request->filled('status')) {
+            $query->whereHas('status', fn ($q) => $q->where('name', $request->status));
+        }
+
+        if ($request->filled('category')) {
+            $query->whereHas('category', fn ($q) => $q->whereIn('name', (array) $request->category));
+        }
+
+        $tickets = $query->with('category', 'status', 'creator', 'handler')->latest()->get();
+        $statuses = Status::all();
+        $categories = Category::all();
+
+        if ($request->boolean('ajax')) {
+        return view('tickets.partials._list', compact('tickets', 'statuses'));
+        }
+
+        return view('tickets.index', compact('tickets', 'statuses', 'categories'));
+    }
     /**
      * Show the form for creating a new resource.
      */
@@ -142,5 +162,21 @@ class TicketController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Ticket pris en charge.');
+    }
+
+    public function markStatus(Request $request, Ticket $ticket)
+    {
+        $validated = $request->validate([
+            'status_id' => ['required', Rule::exists('statuses', 'id')],
+        ]);
+        $ticket->update(['status_id' => $validated['status_id']]);
+
+        return redirect()->back()->with('success', 'Statut mis à jour.');
+    }
+
+    public function release(Ticket $ticket)
+    {
+        $ticket->update(['handled_by' => null]);
+        return redirect()->back()->with('success', 'Ticket relâché.');
     }
 }
