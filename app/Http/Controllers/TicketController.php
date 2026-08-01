@@ -61,7 +61,13 @@ class TicketController extends Controller
      */
     public function show(Ticket $ticket)
     {
-        //
+        $user = auth()->user();
+
+        if (! $user->isAdmin() && ! $user->isStaff() && 
+            $ticket->created_by !== $user->id) { abort(403); }
+            
+        $ticket->load('replies.user', 'category', 'status', 'creator');
+        return view('tickets.show', compact('ticket'));
     }
 
     /**
@@ -109,5 +115,32 @@ class TicketController extends Controller
 
         return redirect()->route('tickets.index')->with('success',
         'Le ticket a été supprimée avec succes!');
+    }
+
+
+    // TicketController.php
+
+    public function cancel(Ticket $ticket)
+    {
+        $user = auth()->user();
+
+        if (! $user->isAdmin() && ! $user->isStaff() && $ticket->created_by !== $user->id) {
+            abort(403);
+        }
+        $ticket->update(['status_id' => status_id('cancelled')]);
+
+        return redirect()->back()->with('success', 'Ticket annulé.');
+    }
+
+    public function takeCharge(Ticket $ticket)
+    {
+        
+
+        $ticket->update([
+            'handled_by' => auth()->id(),
+            'status_id'  => status_id('ongoing')
+        ]);
+
+        return redirect()->back()->with('success', 'Ticket pris en charge.');
     }
 }

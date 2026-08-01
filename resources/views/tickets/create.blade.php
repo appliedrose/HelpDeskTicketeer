@@ -39,20 +39,45 @@
                     </div>
 
                     <div>
-                        <x-input-label for="email" value="Email" />
+                        <x-input-label for="email" value="[Facultatif] E-Mail" />
                         <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" 
                             value="{{ old('email', auth()->user()?->email) }}" />
                         <x-input-error :messages="$errors->get('email')" class="mt-2" />
                     </div>
 
                     <div>
-                        <x-input-label for="misc" value="Fichier Supplémentaire" />
-                        <input type="file" name="misc" id="misc"
-                            class="mt-1 block w-full text-sm text-gray-500 dark:text-gray-400
-                                   file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0
-                                   file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200
-                                   dark:file:bg-gray-700 dark:file:text-gray-200 dark:hover:file:bg-gray-600">
-                        <x-input-error :messages="$errors->get('misc')" class="mt-2" />
+                        <div x-data="{ fileName: null, previewUrl: null }">
+                            <x-input-label for="misc" value="[Facultatif] Details supplémentaires:" />
+
+                            <div class="mt-1 flex items-center gap-3">
+                                <label for="misc" class="inline-flex items-center gap-2 px-3 py-1.5 text-sm text-gray-600 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-md cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.414a4 4 0 10-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                                    </svg>
+                                    <span x-text="fileName ?? 'Joindre un fichier'"></span>
+                                </label>
+                                <input type="file" name="misc" id="misc" class="hidden" x-ref="miscInput"
+                                    @change="
+                                        const file = $event.target.files[0];
+                                        fileName = file?.name ?? null;
+                                        previewUrl = (file && file.type.startsWith('image/')) ? URL.createObjectURL(file) : null;
+                                    ">
+
+                                <template x-if="previewUrl">
+                                    <div class="relative">
+                                        <img :src="previewUrl" class="w-10 h-10 object-cover rounded-md border border-gray-300 dark:border-gray-600">
+                                        <button type="button"
+                                            @click="fileName = null; previewUrl = null; $refs.miscInput.value = '';"
+                                            class="absolute -top-1.5 -right-1.5 w-4 h-4 flex items-center justify-center bg-gray-700 text-white rounded-full text-[10px] leading-none">
+                                            &times;
+                                        </button>
+                                    </div>
+                                </template>
+                            </div>
+
+                            <x-input-error :messages="$errors->get('misc')" class="mt-2" />
+                        </div>
                     </div>
 
                     <div class="flex justify-end">

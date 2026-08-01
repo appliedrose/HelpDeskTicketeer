@@ -13,24 +13,27 @@ class ValueSeeder extends Seeder
     /**
      * Run the database seeds.
      */
-    public function statrun():void{
+    public function statrun(): void
+    {
         Status::insert([
-            ['name'=>'active',    'label'=>'Actif'],
-            ['name'=>'ongoing',   'label'=>'En Cours'],
-            ['name'=>'resolved',  'label'=>'Résolue'],
-            ['name'=>'archived',  'label'=>'Archivée'],
-            ['name'=>'cancelled', 'label'=>'Annulée'],
-            ['name'=>'invalid',   'label'=>'Invalid']
+            ['name' => 'active',    'label' => 'Actif',    'color' => 'green'],
+            ['name' => 'ongoing',   'label' => 'En Cours',  'color' => 'blue'],
+            ['name' => 'resolved',  'label' => 'Résolue',   'color' => 'teal'],
+            ['name' => 'archived',  'label' => 'Archivée',  'color' => 'gray'],
+            ['name' => 'cancelled', 'label' => 'Annulée',   'color' => 'red'],
+            ['name' => 'invalid',   'label' => 'Invalid',   'color' => 'orange'],
         ]);
     }
-    public function categoryrun(): void{
+
+    public function categoryrun(): void
+    {
         Category::insert([
-            ['name' => 'technical', 'label' => 'Technique'],
-            ['name' => 'hardware',  'label' => 'Equipement'],
-            ['name' => 'software',  'label' => 'Logiciel'],
-            ['name' => 'network',   'label' => 'Réseau / Connectivité'],
-            ['name' => 'money',     'label' => 'Monétaire'],
-            ['name' => 'misc',      'label' => 'Autre'],
+            ['name' => 'technical', 'label' => 'Technique',              'color' => 'pink'],
+            ['name' => 'hardware',  'label' => 'Equipement',             'color' => 'slate'],
+            ['name' => 'software',  'label' => 'Logiciel',               'color' => 'purple'],
+            ['name' => 'network',   'label' => 'Réseau / Connectivité',  'color' => 'cyan'],
+            ['name' => 'money',     'label' => 'Monétaire',              'color' => 'yellow'],
+            ['name' => 'misc',      'label' => 'Autre',                  'color' => 'pink'],
         ]);
     }
 

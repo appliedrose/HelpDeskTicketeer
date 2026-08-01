@@ -40,7 +40,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Ticket::class, 'handled_by');
     }
-
+    public function displayName(): string
+    {
+        return $this->name ?? $this->matricule;
+    }
     // Role Relationship
     public function role()
     {
