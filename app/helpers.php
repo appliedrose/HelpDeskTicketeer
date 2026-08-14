@@ -11,6 +11,14 @@ if (! function_exists('badge_color')) {
     }
 }
 
+if (! function_exists('badge_hex')) {
+    function badge_hex(?string $key): string
+    {
+        return Badge::hex($key);
+    }
+}
+
+
 if (! function_exists('status_id')) {
     function status_id(string $name): ?int
     {
@@ -22,9 +30,11 @@ if (! function_exists('status_id')) {
     }
 }
 
+
 if (! function_exists('category_id')) {
     function category_id(string $name): ?int
     {
         return Category::where('name', $name)->value('id');
     }
 }
+

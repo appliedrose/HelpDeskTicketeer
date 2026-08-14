@@ -40,6 +40,14 @@ class TicketController extends Controller
         return view('tickets.index', compact('tickets', 'statuses', 'categories'));
     }
     /**
+     * Shows stats to the admin
+     */
+    public function dashboard(){
+
+        return(view('tickets.dashboard'));
+    }
+
+    /**
      * Show the form for creating a new resource.
      */
     public function create()
@@ -138,8 +146,7 @@ class TicketController extends Controller
     }
 
 
-    // TicketController.php
-
+    // Changes the ticket status to cancelled
     public function cancel(Ticket $ticket)
     {
         $user = auth()->user();
@@ -152,18 +159,25 @@ class TicketController extends Controller
         return redirect()->back()->with('success', 'Ticket annulé.');
     }
 
+    //fills out the handled_by field
     public function takeCharge(Ticket $ticket)
     {
-        
-
         $ticket->update([
             'handled_by' => auth()->id(),
             'status_id'  => status_id('ongoing')
         ]);
-
         return redirect()->back()->with('success', 'Ticket pris en charge.');
     }
+    // frees handled_by field
+    public function release(Ticket $ticket)
+    {
+        $ticket->update([
+            'handled_by' => null, "status_id" => status_id('active'),
+        ]);
+        return redirect()->back()->with('success', 'Ticket relâché.');
+    }
 
+    //changes the status
     public function markStatus(Request $request, Ticket $ticket)
     {
         $validated = $request->validate([
@@ -174,11 +188,5 @@ class TicketController extends Controller
         return redirect()->back()->with('success', 'Statut mis à jour.');
     }
 
-    public function release(Ticket $ticket)
-    {
-        $ticket->update([
-            'handled_by' => null, "status_id" => status_id('active'),
-        ]);
-        return redirect()->back()->with('success', 'Ticket relâché.');
-    }
+    
 }

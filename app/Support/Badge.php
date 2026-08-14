@@ -27,4 +27,22 @@ class Badge
             default  => 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200',
         };
     }
+    public static function hex(?string $key): string
+    {
+        return match ($key) {
+            'green'  => '#22c55e',
+            'blue'   => '#3b82f6',
+            'teal'   => '#14b8a6',
+            'red'    => '#ef4444',
+            'orange' => '#f97316',
+            'gray'   => '#9ca3af',
+            'indigo' => '#6366f1',
+            'purple' => '#a855f7',
+            'cyan'   => '#06b6d4',
+            'yellow' => '#eab308',
+            'pink'   => '#ec4899',
+            'slate'  => '#64748b',
+            default  => '#9ca3af',
+        };
+    }
 }

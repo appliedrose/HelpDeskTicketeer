@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             ValueSeeder::class,
             RoleSeeder::class,
             UserSeeder::class,
+            TicketSeeder::class,
         ]);
         
     }
